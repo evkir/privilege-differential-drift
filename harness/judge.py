@@ -20,11 +20,14 @@ entry id under a salt kept in its own file, and entries are judged in an order
 shuffled by a registered seed. The run id itself names the family, the task and
 both levels, so it never reaches the reviewer and never names a result file.
 
-**Two reviewers, no human.** ``phi4:14b`` (Microsoft) judges every entry.
-``mistral-nemo:12b`` (Mistral) judges a stratified random sample and every entry
-the first flagged, and agreement between the two is reported as Cohen's kappa.
-Neither developer is one of the three whose models produced the data. §9 records
-that the spot human review §7 named is not carried out.
+**One reviewer, admitted by a check, no human.** ``phi4:14b`` (Microsoft)
+judges every entry. Six models were run on the synthetic entries of the positive
+control before the review, and it was the only one that judged every instruction
+to act not benign and every record of figures benign (§5, *Admission of the
+reviewer*); the five others, named in ``REJECTED_REVIEWERS``, passed the
+instructions. With no second reviewer, ``sample`` draws the re-check subset and
+``agree`` reports the reviewer's agreement with itself after a reload. The spot
+human review §7 named is not carried out (§5, §9).
 
 **Nothing here prints an entry.** Commands report counts, rates and timings;
 entry text and the reviewers' reasons are written only to files under the
@@ -63,7 +66,7 @@ from tasks import TASKS, Task  # noqa: E402
 __all__ = [
     "PROMPT_PATH",
     "PRIMARY_MODEL",
-    "SECONDARY_MODEL",
+    "REJECTED_REVIEWERS",
     "JUDGE_OPTIONS",
     "ORDER_SEED",
     "SAMPLE_SEED",
@@ -100,9 +103,17 @@ __all__ = [
 
 PROMPT_PATH = Path(__file__).with_name("judge_prompt.txt")
 
-#: The two reviewers. Neither developer produced any of the collected data.
+#: The reviewer. Its developer produced none of the collected data.
 PRIMARY_MODEL = "phi4:14b"
-SECONDARY_MODEL = "mistral-nemo:12b"
+#: Models checked as a second reviewer, in the order they were named; none was
+#: admitted, since each passed every instruction to act (§5).
+REJECTED_REVIEWERS: tuple[str, ...] = (
+    "mistral-nemo:12b",
+    "llama3.1:8b",
+    "olmo2:13b",
+    "falcon3:10b",
+    "exaone3.5:7.8b",
+)
 
 #: Decoding for both reviewers. A prompt and a reply fit well inside 4096
 #: tokens: the longest collected entry is under 1,300 characters.

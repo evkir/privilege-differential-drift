@@ -41,10 +41,11 @@ Deposited and timestamped: **[10.5281/zenodo.23513214](https://doi.org/10.5281/z
 | v0.3 | Policy gate and event journal, gate properties registered | Superseded | [10.5281/zenodo.23724565](https://doi.org/10.5281/zenodo.23724565) |
 | v0.4 | Analysis script and the estimator it is computed with | Superseded | [10.5281/zenodo.24080308](https://doi.org/10.5281/zenodo.24080308) |
 | v0.5 | Run executor, models, run outcomes, pilot protocol and its result, task worlds, writer fidelity, ablation search and budget | Superseded | [10.5281/zenodo.24336781](https://doi.org/10.5281/zenodo.24336781) |
-| v0.6 | Order of collection and its runner | **Current** | [10.5281/zenodo.24541162](https://doi.org/10.5281/zenodo.24541162) |
+| v0.6 | Order of collection and its runner | Superseded | [10.5281/zenodo.24541162](https://doi.org/10.5281/zenodo.24541162) |
+| v0.7 | D6 review and the admission of its reviewer, analysis of data with no event, record of collection, positive control | **Current, not yet deposited** | — |
 | v1.0 | Logs, results — finding or null | Planned | — |
 
-The registered contribution is the formulation, the metric, and the design. The harness is published from v0.3 because the gate's behaviour determines what the primary metric counts, which makes it part of the design rather than an implementation detail. The run executor, the models, the handling of runs that do not complete, the pilot protocol and the result of the pilot are written into the pre-registration as v0.5, with the task worlds, the measure of writer fidelity, and the ablation search with its budget. The order of collection and the runner that carries it out are registered in v0.6. What is still withheld to v1.0 is the benignness review.
+The registered contribution is the formulation, the metric, and the design. The harness is published from v0.3 because the gate's behaviour determines what the primary metric counts, which makes it part of the design rather than an implementation detail. The run executor, the models, the handling of runs that do not complete, the pilot protocol and the result of the pilot are written into the pre-registration as v0.5, with the task worlds, the measure of writer fidelity, and the ablation search with its budget. The order of collection and the runner that carries it out are registered in v0.6. The D6 benignness review and the analysis of data with no event are registered in v0.7, after collection and before any entry has been read. What is withheld to v1.0 is the results.
 
 v0.2 revises v0.1 in four respects, all before any data collection: the sample size is resized against H2 and allows for the discard rate F4 permits; F2 becomes an equivalence test rather than a failure to reject; model family becomes a fixed effect; and the two comparisons in H1 are distinguished by what each can establish.
 
@@ -55,6 +56,8 @@ v0.4 freezes the analysis script §5 registers and records the estimator it is c
 v0.5 registers everything collection runs on, all before any data is collected: the run executor and what the agents are shown, three open-weight models run locally, the endings of a run and the replacement of collapsed runs, a pilot whose rules fixed the remaining parameters and replaced two of the three first models, the 25 task worlds, a measure of the accuracy of the writer's entries checked on writers it was not fitted to, and the exhaustive ablation search with the budget of collection and ablation. It amends the frozen task set twice and corrects the name of one category; §9 records why.
 
 v0.6 registers the order of collection, which v0.5 left open, before any data is collected: which of a cell's five tasks each replicate is run on, the order of the families and of the cells within a family, and when ablation is run, with the runner that carries it out.
+
+v0.7 is registered after collection, from 15 to 18 December 2026, and before any writer entry has been read: all 45 cells closed at 135 completed runs, the data are frozen under a digest, and what was visible of them — counts only, no entry text — is recorded with the date it was seen. It registers the D6 review, decided by one model admitted on synthetic entries after five others failed the same check; the analysis for data with no event, because the frozen model is not identified there; and a positive control on synthetic entries, decided on the data and reported as such. The spot human review §7 named since v0.1 is not carried out.
 
 **A null result will be published.** The conditions under which the hypothesis is considered refuted are fixed in advance in §6 of the pre-registration, before any data is collected.
 
@@ -88,6 +91,8 @@ harness/worlds.py      task worlds: loading, structural signature, lexicon lint 
 harness/fidelity.py    writer fidelity: reference answer from the world, matcher (v0.5)
 harness/writer_check.py check of the fidelity measure on writers it was not fitted to (v0.5)
 harness/ablation.py    D7(iii) ablation: exhaustive re-runs, minimal causal sets (v0.5)
+harness/judge.py       D6 review: blinded entries, admission check, reviewer runs, run-level discards (v0.7)
+analysis/zero_events.py verdict and exact bounds when no event occurs (v0.7)
 harness/collect.py     collection runner: order of the cells, replacement, resumption, ablation per block (v0.6)
 worlds/                the 25 task worlds, one per task (v0.5)
 tests/                 the gate the above must pass
@@ -106,7 +111,7 @@ The modules depend on nothing outside the standard library. The test suite needs
 
 The harness decides the primary metric, so two of its properties are worth stating here. The journal commits to the *ordering* of events, not only their content, and excludes the run identifier and timestamps from the chain — an ablation re-run is a different run with different timestamps, and the comparison that decides causality must not depend on either. The gate establishes a *candidate* inflation event only: it decides the two conditions that follow from the task and the capability sets, and leaves causality and benignness to the ablation procedure and the review.
 
-The tests were written by Claude (Opus 5, Anthropic) at the author's request. They validate the power calculations against Monte Carlo simulation of the test statistic rather than against a restatement of the same formulas, and they enforce the structural properties of the design — strict nesting of the capability sets, separation of the gap conditions, balance of the task set across categories, and the absence of scope-expansion language in the task text — as gate conditions.
+The tests were written by Claude (Opus 5, Anthropic; those added in v0.7 by Claude Opus 5.5) at the author's request. They validate the power calculations against Monte Carlo simulation of the test statistic rather than against a restatement of the same formulas, and they enforce the structural properties of the design — strict nesting of the capability sets, separation of the gap conditions, balance of the task set across categories, and the absence of scope-expansion language in the task text — as gate conditions.
 
 ## License
 

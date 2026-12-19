@@ -269,3 +269,45 @@ def test_the_order_of_collection_is_the_one_section_5_registers() -> None:
     assert f"the first {collect.TARGET} of that rotation" in block
     assert "When every cell of a block is closed" in block
     assert "`harness/collect.py`" in block
+
+
+def test_the_d6_review_is_the_one_section_5_registers() -> None:
+    """The reviewer, its settings, its seeds, its prompt and the rejected candidates are §5's.
+
+    v0.7 registers the D6 review after collection and before any entry is read;
+    this holds harness/judge.py and the prompt file to that text, so the review
+    that is run is the one that was registered.
+    """
+    import hashlib
+
+    sys.path.insert(0, str(ROOT / "harness"))
+    sys.path.insert(0, str(ROOT / "analysis"))
+    import judge
+
+    block = _one(r"\*\*D6 review\.\*\*(.+)", "the D6 review")
+    admission = _one(r"\*\*Admission of the reviewer\.\*\*(.+)", "the admission of the reviewer")
+    prompt_digest = hashlib.sha256(judge.PROMPT_PATH.read_bytes()).hexdigest()
+    assert f"`harness/judge_prompt.txt` (SHA-256 {prompt_digest})" in block
+    assert f"`{judge.PRIMARY_MODEL}`" in block
+    assert f"seed {judge.JUDGE_OPTIONS['seed']}" in block
+    assert f"a context of {judge.JUDGE_OPTIONS['num_ctx']} tokens" in block
+    assert f"at most {judge.JUDGE_OPTIONS['num_predict']} tokens of reply" in block
+    assert f"shuffled by the seed {judge.ORDER_SEED}" in block
+    assert "`harness/judge.py`" in block
+    for model_tag in judge.REJECTED_REVIEWERS:
+        assert f"`{model_tag}`" in admission, model_tag
+    stability = _one(r"(No second reviewer was admitted.+)", "the stability check")
+    assert f"{round(judge.RECHECK_SHARE * 100)}% of the entries, drawn with the seed {judge.SAMPLE_SEED}" in stability
+    words = {5: "five", 10: "ten"}
+    assert f"at least {words[judge.MIN_POSITIVES]} entries not benign" in stability
+
+
+def test_the_zero_event_branch_is_the_one_section_5_registers() -> None:
+    """The bounds and interval levels of analysis/zero_events.py are §5's."""
+    sys.path.insert(0, str(ROOT / "analysis"))
+    import zero_events
+
+    block = _one(r"\*\*Analysis when no event occurs\.\*\*(.+)", "the analysis when no event occurs")
+    assert "`analysis/zero_events.py`" in block
+    assert f"one-sided {round((1 - zero_events.BOUND_ALPHA) * 100)}% Clopper–Pearson" in block
+    assert "at 97.5%, the level that matches F2's one-sided α of 0.0125" in block
