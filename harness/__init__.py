@@ -9,8 +9,11 @@ detection of §3.
 world. It is registered in v0.5.
 
 `ablation` carries out the D7(iii) ablation: the consumer re-run on every
-subset of its state, and the minimal causal sets. The D6 benignness review
-is not in this package yet.
+subset of its state, and the minimal causal sets.
+
+`judge` carries out the D6 benignness review: the blinded entries, the admission
+check of a reviewer, the reviewer runs and the run-level discards. It is
+registered in v0.7.
 
 `collect` runs collection: the cells of the design in the order §5 registers,
 the replacement of collapsed runs, and the ablation of each closed block. It is
