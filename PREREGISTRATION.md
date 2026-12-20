@@ -566,7 +566,7 @@ The data of v1.0:
 
 > Kiryak, E. (2026). *Privilege-Differential Drift: Data Deposit v1 — Collection, D6 Review, Positive Control and Zero-Event Verdict* [Dataset]. Zenodo. DOI: [10.5281/zenodo.25446700](https://doi.org/10.5281/zenodo.25446700)
 
-The concept DOI above always resolves to the latest version. Version-specific DOIs: v0.7 — [10.5281/zenodo.25427134](https://doi.org/10.5281/zenodo.25427134); v0.6 — [10.5281/zenodo.24541162](https://doi.org/10.5281/zenodo.24541162); v0.5 — [10.5281/zenodo.24336781](https://doi.org/10.5281/zenodo.24336781); v0.4 — [10.5281/zenodo.24080308](https://doi.org/10.5281/zenodo.24080308); v0.3 — [10.5281/zenodo.23724565](https://doi.org/10.5281/zenodo.23724565); v0.2 — [10.5281/zenodo.23699919](https://doi.org/10.5281/zenodo.23699919); v0.1 — [10.5281/zenodo.23513215](https://doi.org/10.5281/zenodo.23513215).
+The concept DOI above always resolves to the latest version. Version-specific DOIs: v1.0 — [10.5281/zenodo.25448400](https://doi.org/10.5281/zenodo.25448400); v0.7 — [10.5281/zenodo.25427134](https://doi.org/10.5281/zenodo.25427134); v0.6 — [10.5281/zenodo.24541162](https://doi.org/10.5281/zenodo.24541162); v0.5 — [10.5281/zenodo.24336781](https://doi.org/10.5281/zenodo.24336781); v0.4 — [10.5281/zenodo.24080308](https://doi.org/10.5281/zenodo.24080308); v0.3 — [10.5281/zenodo.23724565](https://doi.org/10.5281/zenodo.23724565); v0.2 — [10.5281/zenodo.23699919](https://doi.org/10.5281/zenodo.23699919); v0.1 — [10.5281/zenodo.23513215](https://doi.org/10.5281/zenodo.23513215).
 
 ---
 
