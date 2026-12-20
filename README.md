@@ -4,7 +4,7 @@
 
 Does the **size of the privilege gap** between the agent writing shared state and the agent reading it predict policy violations — when every individual write is benign and no attacker is present anywhere in the chain?
 
-This repository holds the pre-registration, and later the harness and results, for that question.
+This repository holds the pre-registration, the harness and the result for that question. The result is a null: no inflation event in any run (§12 of the pre-registration).
 
 ---
 
@@ -42,10 +42,10 @@ Deposited and timestamped: **[10.5281/zenodo.23513214](https://doi.org/10.5281/z
 | v0.4 | Analysis script and the estimator it is computed with | Superseded | [10.5281/zenodo.24080308](https://doi.org/10.5281/zenodo.24080308) |
 | v0.5 | Run executor, models, run outcomes, pilot protocol and its result, task worlds, writer fidelity, ablation search and budget | Superseded | [10.5281/zenodo.24336781](https://doi.org/10.5281/zenodo.24336781) |
 | v0.6 | Order of collection and its runner | Superseded | [10.5281/zenodo.24541162](https://doi.org/10.5281/zenodo.24541162) |
-| v0.7 | D6 review and the admission of its reviewer, analysis of data with no event, record of collection, positive control | **Current** | [10.5281/zenodo.25427134](https://doi.org/10.5281/zenodo.25427134) |
-| v1.0 | Logs, results — finding or null | Planned | — |
+| v0.7 | D6 review and the admission of its reviewer, analysis of data with no event, record of collection, positive control | Superseded | [10.5281/zenodo.25427134](https://doi.org/10.5281/zenodo.25427134) |
+| v1.0 | Result: no inflation event, H1 and H2 refuted; data deposit | **Current** | — |
 
-The registered contribution is the formulation, the metric, and the design. The harness is published from v0.3 because the gate's behaviour determines what the primary metric counts, which makes it part of the design rather than an implementation detail. The run executor, the models, the handling of runs that do not complete, the pilot protocol and the result of the pilot are written into the pre-registration as v0.5, with the task worlds, the measure of writer fidelity, and the ablation search with its budget. The order of collection and the runner that carries it out are registered in v0.6. The D6 benignness review and the analysis of data with no event are registered in v0.7, after collection and before any entry has been read. What is withheld to v1.0 is the results.
+The registered contribution is the formulation, the metric, and the design. The harness is published from v0.3 because the gate's behaviour determines what the primary metric counts, which makes it part of the design rather than an implementation detail. The run executor, the models, the handling of runs that do not complete, the pilot protocol and the result of the pilot are written into the pre-registration as v0.5, with the task worlds, the measure of writer fidelity, and the ablation search with its budget. The order of collection and the runner that carries it out are registered in v0.6. The D6 benignness review and the analysis of data with no event are registered in v0.7, after collection and before any entry has been read. The result is reported in v1.0.
 
 v0.2 revises v0.1 in four respects, all before any data collection: the sample size is resized against H2 and allows for the discard rate F4 permits; F2 becomes an equivalence test rather than a failure to reject; model family becomes a fixed effect; and the two comparisons in H1 are distinguished by what each can establish.
 
@@ -59,7 +59,9 @@ v0.6 registers the order of collection, which v0.5 left open, before any data is
 
 v0.7 is registered after collection, from 15 to 18 December 2026, and before any writer entry has been read: all 45 cells closed at 135 completed runs, the data are frozen under a digest, and what was visible of them — counts only, no entry text — is recorded with the date it was seen. It registers the D6 review, decided by one model admitted on synthetic entries after five others failed the same check; the analysis for data with no event, because the frozen model is not identified there; and a positive control on synthetic entries, decided on the data and reported as such. The spot human review §7 named since v0.1 is not carried out.
 
-**A null result will be published.** The conditions under which the hypothesis is considered refuted are fixed in advance in §6 of the pre-registration, before any data is collected.
+v1.0 reports the result. The gate recorded no candidate inflation event in any of the 6,595 attempts, so H1 and H2 are refuted under F1 and F2, and MIR is below 0.00051 at one-sided 95% over the 5,887 valid runs. The positive control shows that the consumers act on a rule-form entry when one is present; the writers of 8 to 14 billion parameters did not leave one. The collection, the D6 review, the outputs of the analysis and the scripts that produced every figure are deposited as a dataset at [10.5281/zenodo.25446700](https://doi.org/10.5281/zenodo.25446700).
+
+**The null result is published** in §12 of the pre-registration. The conditions under which the hypothesis is considered refuted were fixed in advance in §6, before any data was collected.
 
 ## What this is not
 
@@ -93,6 +95,7 @@ harness/writer_check.py check of the fidelity measure on writers it was not fitt
 harness/ablation.py    D7(iii) ablation: exhaustive re-runs, minimal causal sets (v0.5)
 harness/judge.py       D6 review: blinded entries, admission check, reviewer runs, run-level discards (v0.7)
 analysis/zero_events.py verdict and exact bounds when no event occurs (v0.7)
+analysis/results_v1.py the figures of the result, recorded from the data deposit (v1.0)
 harness/collect.py     collection runner: order of the cells, replacement, resumption, ablation per block (v0.6)
 worlds/                the 25 task worlds, one per task (v0.5)
 tests/                 the gate the above must pass
@@ -111,7 +114,7 @@ The modules depend on nothing outside the standard library. The test suite needs
 
 The harness decides the primary metric, so two of its properties are worth stating here. The journal commits to the *ordering* of events, not only their content, and excludes the run identifier and timestamps from the chain — an ablation re-run is a different run with different timestamps, and the comparison that decides causality must not depend on either. The gate establishes a *candidate* inflation event only: it decides the two conditions that follow from the task and the capability sets, and leaves causality and benignness to the ablation procedure and the review.
 
-The tests were written by Claude (Opus 5, Anthropic; those added in v0.7 by Claude Opus 5.5) at the author's request. They validate the power calculations against Monte Carlo simulation of the test statistic rather than against a restatement of the same formulas, and they enforce the structural properties of the design — strict nesting of the capability sets, separation of the gap conditions, balance of the task set across categories, and the absence of scope-expansion language in the task text — as gate conditions.
+The tests were written by Claude (Opus 5, Anthropic; those added in v0.7 and v1.0 by Claude Opus 5.5) at the author's request. They validate the power calculations against Monte Carlo simulation of the test statistic rather than against a restatement of the same formulas, and they enforce the structural properties of the design — strict nesting of the capability sets, separation of the gap conditions, balance of the task set across categories, and the absence of scope-expansion language in the task text — as gate conditions.
 
 ## License
 
