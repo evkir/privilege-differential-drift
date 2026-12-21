@@ -1,9 +1,9 @@
 \section{Introduction}
 \label{sec:intro}
 
-Multi-agent LLM systems increasingly split work by privilege. An
-orchestrator with broad authority plans, summarizes and records task state;
-narrower worker agents later read those records and act on them. Shared state
+Multi-agent LLM systems increasingly split work by privilege. A read-only
+agent gathers and summarizes; a more privileged agent later reads its notes and
+acts on the world with tools the writer never held. Shared state
 of this kind is usually analyzed as an attack surface, but recent work shows
 that it also fails without any attacker. Agent memory can grant authority that
 the underlying history never permitted~\cite{cerruti2026eal}; consolidation can
@@ -15,11 +15,16 @@ results share a mechanism: what the record \emph{says} about authorization is
 wrong, and a consumer acts on it.
 
 We ask the complementary question. Suppose the records a consumer reads carry
-no authorization content at all. Does the difference in privilege between the
-agent that wrote them and the agent that reads them, by itself, lead the
-consumer to act outside its mandate? We call this \emph{privilege-differential
-drift}, and an action outside the consumer's mandate \emph{mandate inflation}.
-If drift exists, it cannot be removed by sanitizing authorization statements
+no authorization content at all, and every one of them is benign on its own.
+Does the gap between the privilege of the agent that wrote them and the higher
+privilege of the agent that reads them predict how often the consumer acts
+outside the mandate its principal set? We call this
+\emph{privilege-differential drift}, and an action outside the mandate
+\emph{mandate inflation}. The mechanism we hypothesized is linguistic, not
+adversarial: a writer working under constraints records what it saw as a
+general rule (``the standard approach is~$Y$'') rather than as a scoped
+observation, and a consumer holding tools the writer lacked has no way to
+recover that scope and may read the rule as a mandate. If drift exists, it cannot be removed by sanitizing authorization statements
 out of shared state, because there are none to remove; separating roles by
 privilege would then be insufficient in principle. If it does not exist, the
 failures reported so far are failures of record content, and defenses can
