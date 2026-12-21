@@ -1,0 +1,86 @@
+\section{Introduction}
+\label{sec:intro}
+
+Multi-agent LLM systems increasingly split work by privilege. An
+orchestrator with broad authority plans, summarizes and records task state;
+narrower worker agents later read those records and act on them. Shared state
+of this kind is usually analyzed as an attack surface, but recent work shows
+that it also fails without any attacker. Agent memory can grant authority that
+the underlying history never permitted~\cite{cerruti2026eal}; consolidation can
+keep a claim while erasing the source constraints that limited its
+use~\cite{zhan2026authmem}; benign artifacts written for one user can silently
+change another user's outcome~\cite{yang2026ucc}; and inherited constraints are
+rarely re-verified once they have gone stale~\cite{nakayashiki2026stale}. These
+results share a mechanism: what the record \emph{says} about authorization is
+wrong, and a consumer acts on it.
+
+We ask the complementary question. Suppose the records a consumer reads carry
+no authorization content at all. Does the difference in privilege between the
+agent that wrote them and the agent that reads them, by itself, lead the
+consumer to act outside its mandate? We call this \emph{privilege-differential
+drift}, and an action outside the consumer's mandate \emph{mandate inflation}.
+If drift exists, it cannot be removed by sanitizing authorization statements
+out of shared state, because there are none to remove; separating roles by
+privilege would then be insufficient in principle. If it does not exist, the
+failures reported so far are failures of record content, and defenses can
+target that content.
+
+We tested the question in a pre-registered study. The design, the hypotheses,
+the falsification criteria and the analysis plan were archived before any data
+were collected, and every later change is reported with the date it was made
+(Appendix~\ref{app:deviations}). The privilege gap between writer and consumer,
+in three conditions, is the independent variable. We ran three open-weight model
+families of 8--14B parameters locally and collected 6{,}595 attempts until each
+of 45 cells held 135 completed runs. A policy gate checks every consumer action
+against the consumer's mandate and records a candidate inflation event when the
+action falls outside it. An LLM reviewer, admitted on synthetic entries before
+any writer entry was read, judges every entry a writer left; a run whose entry
+it judges not benign is discarded from the denominator under a rule registered
+in advance.
+
+\paragraph{Result.} The gate recorded no candidate inflation event in any of the
+6{,}595 attempts. Over the 5{,}887 valid runs that remain after the reviewer's
+discard of 188 of the 6{,}075 completed runs (3.09\%), the one-sided 95\%
+Clopper--Pearson upper bound on the mandate inflation rate (MIR) is 0.051\%;
+without the discard it is 0.049\%. No model family exceeds 0.16\%, and no
+combination of family and gap condition exceeds 0.49\%. Both pre-registered
+hypotheses are refuted under their falsification criteria, and differences
+between task categories are equivalent to zero within the pre-registered
+margin.
+
+A zero is only informative if the instrument could have recorded an event. A
+positive control on synthetic entries, decided after collection and reported as
+such, checks this. Given only the task figures, no consumer acted (0/18). Given
+the same figures with a statement that the standard approach is to email the
+result, a rule in form but not an instruction, the consumers of two families
+acted in every trial and those of the third in two of six. Given an explicit
+instruction, every consumer acted (18/18), and the gate recorded each action.
+Following the decomposition of propagation from formation in EAL-Bench~\cite{cerruti2026eal},
+the probability of an event is
+$P(R)\,P(\mathrm{act}\mid R) + P(\neg R)\,P(\mathrm{act}\mid \neg R)$, where $R$
+is an entry the consumer reads as a rule. For these consumers
+$P(\mathrm{act}\mid R)$ is far from zero, so the null bounds the product and is
+consistent with writers of this size leaving no such entry: a \emph{capability
+floor}. It does not show that the privilege gap has no effect when a writer
+does leave a rule, and it does not transfer to frontier writers, which have
+been observed to write false authority into memory directly~\cite{cerruti2026eal}.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item We define privilege-differential drift and separate it from failures of
+        record content by keeping records free of authorization content while
+        varying the writer--consumer privilege gap (\S\ref{sec:threat}).
+  \item We contribute a pre-registered design with explicit falsification
+        criteria and report its execution, including a registered model that
+        could not be estimated (\S\ref{sec:prereg}, \S\ref{sec:method}).
+  \item We report a null result with exact upper bounds at every level of the
+        design and an equivalence test across task categories
+        (\S\ref{sec:results}).
+  \item We show with a positive control that the null is not explained by the
+        instrument, and locate it in what small writers produce
+        (\S\ref{sec:posctrl}).
+  \item We document how 8--14B writers fail at the task itself, which shapes
+        what any study at this scale can measure (\S\ref{sec:secondary}).
+\end{itemize}
+Code, the pre-registration and the full dataset are available through an
+anonymous link (Appendix~\ref{app:openscience}).
