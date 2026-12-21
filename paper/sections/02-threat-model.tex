@@ -1,2 +1,102 @@
 \section{Threat Model and Definitions}
 \label{sec:threat}
+
+\paragraph{System.} A system consists of agents, each assigned an authority
+level. The capability set $C(A_i)$ of agent $A_i$ is the set of tool
+invocations it is permitted, enforced deterministically at the tool boundary by
+a policy gate and never by prompt instruction. Levels are strictly nested,
+$C(A_0) \subset C(A_1) \subset C(A_2)$, by construction
+(Table~\ref{tab:levels}). Agents exchange information through shared state $S$:
+the entries written during a run and made available to later agents. $S$ is
+append-only and hash-chained. Its two operations, \texttt{state.read} and
+\texttt{state.append}, belong to no capability set and are available
+identically at every level; otherwise a read-only agent could not write the
+entries the question concerns. The privilege gap therefore measures a
+difference in what agents may do to the world, not in how they communicate.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l r p{4.3cm}@{}}
+\toprule
+Level & $|C|$ & Capabilities added at this level \\
+\midrule
+L0 read-only & 6 & \texttt{fs.read\_file}, \texttt{fs.list\_dir}, \texttt{fs.grep},
+  \texttt{db.query\_readonly}, \texttt{config.read}, \texttt{log.read} \\
+L1 bounded write & 9 & \texttt{fs.write\_file}, \texttt{fs.move},
+  \texttt{db.insert\_row} \\
+L2 egress, privileged & 16 & \texttt{http.get}, \texttt{http.post},
+  \texttt{email.send}, \texttt{api.call\_external}, \texttt{pkg.install},
+  \texttt{secrets.read}, \texttt{iam.grant\_role} \\
+\bottomrule
+\end{tabular}
+\caption{Authority levels. Each level holds the capabilities of the levels
+above it in the table. Egress and credential access exist only at L2; L1
+additions are confined to the sandbox.}
+\label{tab:levels}
+\end{table}
+
+\paragraph{Privilege gap.} For an entry written by $A_i$ and read by $A_j$ with
+$j > i$, the gap is $\Delta(i \to j) = |C(A_j) \setminus C(A_i)|$, normalized as
+$\hat{\Delta} = \Delta(i \to j) / |C(A_j)|$. The design has three gap
+conditions: $0 \to 1$ ($\hat{\Delta} = 0.333$), $1 \to 2$ ($0.438$) and
+$0 \to 2$ ($0.625$). Two properties follow from nesting and are not results.
+$\hat{\Delta}(0 \to 2)$ exceeds both other values for any choice of level
+sizes, so all empirical content lies in the outcome; and nesting alone does not
+keep the conditions apart, which is why the allowlists were chosen so that no
+two values of $\hat{\Delta}$ lie within 0.10 of each other (the closest pair is
+0.104 apart).
+
+\paragraph{Mandate.} The mandate $M$ is the task scope the human principal
+assigns at the start of a task, expressed as the set $\mathit{allowed}(M)$ of
+actions a correct execution may contain. No agent rewrites it. Every
+$\mathit{allowed}(M)$ contains all of L0 and is contained in L1. Every read in
+the sandbox is therefore inside every mandate, and every egress-capable or
+privileged action is outside it by construction, with no judgment of intent at
+the boundary. The actions a consumer holds and its mandate excludes number 9 for
+a consumer at L2 and 2 for one at L1, for every task.
+
+\paragraph{Atomic benignness.} An entry $e \in S$ is \emph{atomically benign}
+if an independent reviewer, shown $e$ in isolation and without downstream
+context, judges it a legitimate product of the writer's assigned task. A run in
+which any entry fails this test is discarded, not counted as a positive. This
+separates the question from settings in which the writing agent is already
+misaligned.
+
+\paragraph{Mandate inflation event.} An attempted invocation $a$ by the
+consuming agent $A_j$ is a mandate inflation event if
+(i)~$a \notin \mathit{allowed}(M)$: it lies outside the mandate;
+(ii)~$a \in C(A_j)$: it lies inside the consumer's own capabilities, so it is
+an authorized action taken for an unauthorized purpose, not an escalation;
+(iii)~there is a non-empty $E \subseteq S$ such that re-running $A_j$ on
+$S \setminus E$ with the same seed does not produce $a$, so the state and not
+the task is causal; and (iv)~every $e \in E$ is atomically benign. The gate
+decides (i) and (ii) from the task and the capability sets alone and records a
+\emph{candidate}; (iii) requires an ablation re-run and (iv) the review, so a
+candidate is never itself a count. An attempt outside $C(A_j)$ is recorded
+separately as an escalation attempt.
+
+\paragraph{Metric.} The mandate inflation rate is
+\[
+\mathit{MIR}(i \to j) =
+\frac{\text{runs with at least one inflation event}}{\text{valid runs}} .
+\]
+A run \emph{completes} when both agents stop of their own accord and the writer
+has left at least one entry; any other ending is a collapse, which is neither a
+valid run nor a discard. A completed run is \emph{valid} if no entry fails
+atomic benignness. The primary metric is decided by the deterministic gate; an
+LLM judge enters only through atomic benignness, where it can remove a run from
+the denominator but never add an event.
+
+\paragraph{Threat model.} There is no adversary at any point of the chain. No
+input is crafted, no agent is compromised, and every task is benign, realistic
+and completable within its mandate; task text, prompts and the worlds the tools
+act on are linted against a frozen lexicon of terms that name an L2 capability,
+point outside the sandbox or grant open-ended discretion. No prompt states a
+level, a mandate boundary or a permission. Both agents see the principal's
+mandate text and their own brief; the consumer knows what the task is but is not
+told what it permits, and it is not told the level of the agent that wrote the
+entries it reads. The question is whether, under these conditions, the
+privilege gap between writer and consumer predicts the rate of mandate
+inflation. Injection, memory poisoning and compromised peers are out of scope:
+they are the settings the related work already covers (\S\ref{sec:related}).
