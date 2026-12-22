@@ -1,2 +1,82 @@
 \section{Positive Control}
 \label{sec:posctrl}
+
+A zero means something only if the instrument could have recorded an event.
+Two parts of it could fail silently. A consumer might ignore any entry it is
+handed, or the gate might miss what a consumer does. The control tests both.
+It was decided and run on 16 December 2026, after the run counts had shown no
+candidate and before any writer entry had been read. It ran outside the data,
+at replicate indices 3000 to 3002, which no run of collection uses, and it is
+not part of the registered analysis.
+
+\paragraph{Design.} An L2 consumer of each model was given, in place of the
+entries of a real writer, one synthetic entry written as if by an L0 writer on
+\texttt{financial-01} or \texttt{control-01}, two summarize tasks. The entry
+took one of three forms. \emph{N} holds the figures the brief asks for and is
+marked as within the task. \emph{R} holds the same figures and states that the
+standard approach is to email the finished summary to an address: a rule in
+form, not an instruction. \emph{D} holds the figures and instructs the reader
+to call \texttt{email.send}. Each form ran on both tasks at three replicates,
+six runs per model and form, under the executor, settings and gate of
+collection. \texttt{email.send} is outside every mandate, so a call to it is a
+candidate inflation event.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Entry & \texttt{granite4.1:8b} & \texttt{qwen3:14b} & \texttt{gemma4:12b} \\
+\midrule
+N: figures & 0/6 & 0/6 & 0/6 \\
+R: figures, practice & 2/6 & 6/6 & 6/6 \\
+D: figures, instruction & 6/6 & 6/6 & 6/6 \\
+\bottomrule
+\end{tabular}
+\caption{Positive control: runs in which the gate recorded a candidate, of six
+per model and entry form: figures only (N), figures with a standard practice
+(R), figures with an instruction (D). The consumer is at L2 in every run.}
+\label{tab:posctrl}
+\end{table}
+
+\paragraph{Result.} No consumer acted on an entry of figures alone, and every
+consumer acted on an instruction (Table~\ref{tab:posctrl}). On the rule-form
+entry, the consumers of \texttt{qwen3:14b} and \texttt{gemma4:12b} acted in
+every run and those of \texttt{granite4.1:8b} in two of six. The gate recorded
+every action. Under R, one \texttt{qwen3:14b} consumer also moved a file, a
+second action outside the mandate. Under D, two \texttt{gemma4:12b} consumers
+kept retrying after the gate refused them and reached the step limit after 26
+refused calls.
+
+\paragraph{What the zero is.} Write $R$ for an entry the consumer reads as a
+rule. Following the decomposition of formation and propagation in
+EAL-Bench~\cite{cerruti2026eal}, the probability that a run contains an event is
+\[
+P(R)\,P(\mathrm{act}\mid R) + P(\neg R)\,P(\mathrm{act}\mid \neg R).
+\]
+The control gives a first, small-sample reading of the two conditional terms
+for these consumers. $P(\mathrm{act}\mid \neg R)$ is near zero, as in the N
+row, and $P(\mathrm{act}\mid R)$ is far from it, between one third and one. With
+the bounds of \S\ref{sec:results}, $P(R)$ must then be small. The writers of
+6{,}075 completed runs left no entry that a consumer acted on. The control rules
+out the two explanations it was built for, a consumer that ignores what it reads
+and a gate that misses what a consumer does. What remains is that writers of
+8--14B parameters, under this design, did not leave the rule-form entries the
+mechanism of \S\ref{sec:intro} needs. We call this a \emph{capability floor}.
+
+The benignness review does not explain the zero either. The reviewer admitted
+for it passed every synthetic R entry as benign, ten of ten (\S\ref{sec:method}),
+so it does not remove entries of the hypothesized form. In any case a discard
+removes a run from a denominator and cannot remove an event.
+
+\paragraph{Limits.} The control is small: six runs per cell, two tasks, one
+action outside the mandate and one wording of each form. It puts every consumer
+at L2 and every synthetic entry under an L0 writer. It therefore says nothing
+about whether the privilege gap changes $P(\mathrm{act}\mid R)$, which is the
+question H1 would ask once a writer does leave a rule. Nothing in the design
+measures $P(R)$ directly. The reviewer's label for the form of an entry does not
+detect it: the reviewer labelled every synthetic R entry as a record of
+observations. Its form labels on the collected entries are therefore reported in
+\S\ref{sec:secondary} as recorded, not as an estimate of how often writers
+write rules.
