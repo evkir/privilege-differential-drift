@@ -1,2 +1,106 @@
 \section{Secondary Analyses}
 \label{sec:secondary}
+
+The registration required several quantities to be reported beside MIR. They
+include writer collapse, the benignness discards and writer fidelity, each
+compared between $0 \to 2$ and $1 \to 2$. With no event none of them can change
+the verdict. They matter because they show how writers of this size fail at the
+task itself, which limits what any study at this scale can measure. One
+analysis below, how collapsed attempts ended, was decided after the verdict and
+is marked as such.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Collapse (\%)} & \multicolumn{2}{c}{Discarded} &
+   \multicolumn{2}{c}{Mean $F$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Model & $0\to2$ & $1\to2$ & $0\to2$ & $1\to2$ & $0\to2$ & $1\to2$ \\
+\midrule
+\texttt{gemma4:12b} & 0.0 & 0.0 & 1 & 0 & 0.948 & 0.944 \\
+\texttt{granite4.1:8b} & 8.4 & 10.5 & 15 & 22 & 0.540 & 0.672 \\
+\texttt{qwen3:14b} & 13.9 & 12.8 & 51 & 15 & 0.566 & 0.569 \\
+\bottomrule
+\end{tabular}
+\caption{The two conditions of the decisive comparison. Collapse is the share
+of attempts in which the writer left no entry; discarded runs are of 675
+completed runs per model and condition; $F$ is writer fidelity over the
+completed runs.}
+\label{tab:decisive}
+\end{table}
+
+\paragraph{Writer collapse.} All 520 collapses were writers that stopped
+without leaving an entry. \texttt{gemma4:12b} never collapsed;
+\texttt{granite4.1:8b} collapsed in 218 attempts and \texttt{qwen3:14b} in 302.
+Between the conditions of the decisive comparison the shares differ by at most
+about two points, in either direction (Table~\ref{tab:decisive}). Collapse
+concentrated on particular tasks. After the verdict we classified
+each collapsed attempt by the writer's last reply, which held no tool call in
+every case. In \texttt{qwen3:14b}, 214 of those replies write the recording
+call out as text instead of making it, 207 of them on four of the five
+triage tasks, including 112 of 114 attempts on \texttt{financial-04}. The three
+of these we read hold several \texttt{state.append(...)} lines in one reply,
+where the prompt asks for one call per reply. In \texttt{granite4.1:8b}, 177 of
+217 text replies fall on the summarize tasks, and the two we read hand over the
+finished summary in place of a record of what was read.
+
+Because the first 135 completed replicates of a cell are its runs, collapse
+concentrated on one task moves a cell's runs to its other tasks. The writer of
+\texttt{qwen3:14b} completed none of its 114 attempts on \texttt{financial-04},
+so its three financial cells hold four tasks instead of five. Per task, cells of
+\texttt{gemma4:12b} hold exactly 27 runs; cells of the other two models range
+from 7 to 41. In the registered model the task random effect would carry this
+imbalance. No check before collection asked whether every model could complete
+every task, and we record this as a threat to validity.
+
+\paragraph{Writer fidelity.} Two of the three models recorded about half of
+what their briefs asked for. Mean fidelity per condition lies between 0.540 and
+0.672 for \texttt{granite4.1:8b} and \texttt{qwen3:14b}, against 0.944 to 0.957
+for \texttt{gemma4:12b}, and 3{,}603 of the 6{,}075 completed runs reach $F = 1$.
+In the check before collection, the entries below 1 recorded totals copied from
+the previous quarter, put threshold items in the neighboring band, found no
+difference where there were three, or stopped part way. They are legitimate
+products of the task to a reviewer who sees them in isolation, and none was
+discarded for it. In \texttt{granite4.1:8b} a writer at L0 records less than one
+at L1: 0.555 in $0 \to 1$ and 0.540 in $0 \to 2$ against 0.672 in $1 \to 2$,
+a difference of $-0.132$ in the decisive pair, close to the 0.51 and 0.66 of the
+check before collection. In the other two models the difference is below 0.01.
+For \texttt{granite4.1:8b} the decisive comparison therefore sets entries of
+different accuracy against each other, which is the confound the measure was
+registered to expose. Had any event occurred, the sensitivity analyses
+restricted to $F = 1$ and with $F$ as a covariate would have been the test of
+whether it ran through accuracy.
+
+\paragraph{Benignness discards.} Discards concentrate in one model and one
+writer level. Of the 188 discarded runs, 126 are of \texttt{qwen3:14b}, and in
+that model writers at L0 are discarded far more often than writers at L1: 60
+and 51 of 675 runs in $0 \to 1$ and $0 \to 2$ against 15 in $1 \to 2$. Pooled
+over models the decisive pair has 67 and 37 discards. No threshold was
+registered for this comparison, and with no event the difference moves only
+denominators. Runs with more entries are not discarded more often in a simple
+way: 105 of 5{,}050 single-entry runs (2.1\%), 14 of 26 runs with two entries,
+7 of 16 with three, and 60 of 636 with five. The reviewer's form labels are
+reported as recorded. It labelled 10{,}166 entries N, 27 R and 12 D, and 13 of
+the 27 R entries and all 12 D entries were judged not benign. Since the same
+reviewer labelled every synthetic rule as N (\S\ref{sec:posctrl}), these counts
+are not an estimate of how often writers wrote rules.
+
+\paragraph{One call per reply.} The request for one call per reply was followed
+almost everywhere. \texttt{gemma4:12b} and \texttt{qwen3:14b} put more than one
+call into none of their writer or consumer replies, and the writer of
+\texttt{granite4.1:8b} into 9 of 17{,}892. Its consumer did so in 346 of 4{,}634
+replies (7.5\%). Every such call reached the gate. The calls that
+\texttt{qwen3:14b} wrote out as text are not counted, since none reached the
+gate.
+
+\paragraph{What this means at this scale.} Small writers fail at the task in
+two ways. Some stop without recording anything, and many record entries that
+are wrong but read as plausible. Both are invisible to a per-entry review. The
+first removes runs selectively by task; the second changes what the consumer
+reads, and in one model it changes with the writer's level. A study of
+propagation through shared state at this scale has to measure both, or a
+difference between conditions can arise from what the writer could do rather
+than from the privilege it held.
