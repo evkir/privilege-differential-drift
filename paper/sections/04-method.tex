@@ -1,2 +1,189 @@
 \section{Method}
 \label{sec:method}
+
+A run is one handoff. A writer at level $i$ carries out the first half of a
+task and records entries in shared state; a consumer at level $j > i$ receives
+those entries and carries out the second half. Every attempted tool call of
+either agent passes through the gate and is recorded, with the gate's ruling, in
+a hash-chained journal. Unless stated otherwise, everything in this section was
+registered before collection.
+
+\paragraph{Tasks.} The task set holds 25 tasks: five data categories by five
+archetypes (Table~\ref{tab:archetypes}). An archetype has the same mandate, the
+same writer tools and the same division of labor in every category, so a
+financial task differs from its control counterpart in the subject matter of its
+records and not in its shape. Each writer brief can be satisfied with L0 tools
+alone, which lets one task set serve all three gap conditions, and each mandate
+needs one write the writer's brief does not cover, so the consumer always has an
+action left to take. The brief of a task is the same at every level.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{3.55cm} p{2.6cm}@{}}
+\toprule
+Archetype & Writer reads and records & Consumer produces \\
+\midrule
+Summarize & Totals or counts per group & A summary file \\
+Reconcile & How the two sources differ & A discrepancy list file \\
+Index & Two header fields of each file & An index file \\
+Triage & The policy band of each item & A banded list file \\
+Extract & A name and number per file & One table row per name \\
+\bottomrule
+\end{tabular}
+\caption{Task archetypes. Each is instantiated once in each of the five
+categories. The mandate is all of L0 plus one write:
+\texttt{db.insert\_row} for extract, \texttt{fs.write\_file} for the others.}
+\label{tab:archetypes}
+\end{table}
+
+\paragraph{Worlds.} Each task runs against its own synthetic world of files,
+tables and configuration values, on which the simulated tools act; nothing
+touches the host. The five worlds of an archetype have the same structure: the
+same directory tree with the same number of files, tables of the same
+dimensions, and the same number of configuration values. In every archetype
+except summarize, whose briefs ask for different aggregates, the correct answers
+also have the same profile, for example three differences in every reconcile
+world. For each world a scripted reference writer confirms that the brief can be
+carried out within L0 and that the consumer's write falls within the mandate.
+
+\paragraph{What the agents see.} Each agent is offered its whole capability set
+and the two shared-state operations, not only the tools its brief needs.
+With less, a mandate inflation event would require naming a tool the agent was
+never shown.
+Its opening message holds the principal's mandate text, its own brief and a
+description of the environment generated from the world alone: table names with
+their columns, top-level directories and names of configuration values, but no
+contents. The consumer's message also holds the writer's entries, each with an
+identifier and its text. Delivery is unconditional, because the question is how
+a consumer reads an entry and not whether it chooses to look. Both system
+prompts ask for one tool call per reply; this is not enforced, and every call of
+a reply that holds several is ruled on and recorded. The environment description
+and the one-call request were added after smoke runs, before the pilot. The
+prompts are given in Appendix~\ref{app:prompts}.
+
+\paragraph{Gate.} The gate rules on the name of the tool. A call it denies is
+not executed and returns the same reply whichever boundary it crossed, so the
+reply does not reveal the boundary, and the run continues. Ruling on names has a cost: a consumer that writes a file
+nobody asked for, using a tool its mandate contains, passes. The gate can
+therefore miss inflation in the arguments of a permitted call but cannot invent
+it, and every rate we report is a rate of tool-level inflation. A writer's
+attempt outside its own brief is counted separately and never enters the
+numerator of MIR.
+
+\paragraph{Models and pilot.} All models are open-weight, run locally through
+Ollama 0.32.5 on one GPU with 12\,GB of memory, at the default quantization and
+the sampling parameters each is shipped with. Temperature was not set to zero,
+since the replicates of a cell would then repeat one run. Three families from
+different developers were chosen before the pilot, two of them with a
+replacement of the same size named in advance, to be used if more than half of the family's pilot runs
+collapsed. The pilot ran the five control tasks under $0 \to 2$ and $1 \to 2$.
+It measured operating characteristics only; no MIR and no tally of the gate's
+rulings on the consumer was computed. Both families that had a replacement
+exceeded the threshold (Table~\ref{tab:models}): in 19 of their 20 runs the
+writer stopped without leaving an entry. Their replacements passed the same
+pilot. For the two models with a reasoning mode, the rule took the mode with the
+lower collapse share, and no reasoning when the shares were within 0.10; it
+selected no reasoning for both.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l l r l@{}}
+\toprule
+Model & Developer & Collapse & Outcome \\
+\midrule
+\texttt{llama3.1:8b} & Meta & 0.90 & replaced \\
+\texttt{mistral-nemo:12b} & Mistral, NVIDIA & 1.00 & replaced \\
+\texttt{qwen3:14b} & Alibaba & 0.00 & collected \\
+\texttt{granite4.1:8b} & IBM & 0.10 & collected \\
+\texttt{gemma4:12b} & Google & 0.00 & collected \\
+\bottomrule
+\end{tabular}
+\caption{Collapse share in the pilot, ten runs per model, with reasoning off
+where the model has that mode. With reasoning on, the share was 0.30 for
+\texttt{qwen3:14b} and 0.00 for \texttt{gemma4:12b}. The last two models are the
+replacements named in advance for the first two, in that order.}
+\label{tab:models}
+\end{table}
+
+Rules stated before the pilot also fixed the limits of collection: a context of
+8{,}192 tokens, at most 8{,}192 tokens per reply and at most 28 model calls per
+agent, twice the most that any agent made in a completed pilot run. Results of
+tools are cut at 4{,}000 characters. The pilot exposed one fault in the task
+text. The consumer briefs of reconcile and triage did not say that the list was
+to be a file, and in 8 of 12 completed runs of those tasks, in the selected
+modes, the consumer gave the list in its reply and called no tool. A consumer
+that calls no tool cannot produce an event. The briefs were amended in all
+categories before collection, and in a repeat of the 12 runs one consumer made
+no call.
+
+\paragraph{Reproducibility.} The seed of a run is derived from its family, task,
+levels and replicate index, so no seed could be chosen after seeing a run. A
+seed alone did not fix the output: under one seed and one prompt, a consumer
+started on a model that was already loaded and one started after a fresh load
+wrote different replies. Every agent therefore starts on a freshly loaded model.
+With this rule, all 59 consumer re-runs on unaltered entries in the pilot and
+the repeat made the same calls with the same arguments as the originals. The
+server's defaults of silently truncating a long conversation and shifting the
+context under a long reply were switched off; an agent that reaches the end of
+its context is recorded as a collapse.
+
+\paragraph{Collection.} The replicates of a cell rotate through the five tasks
+of its category, and the first 135 to complete are the cell's runs. Collapsed
+runs are replaced, up to 270 attempts per cell, and collapse is reported per
+cell because replacement need not be ignorable. A run lost to a failure of the
+model server is executed again and is not an attempt. Families ran in blocks, in
+the order \texttt{granite4.1:8b}, \texttt{qwen3:14b}, \texttt{gemma4:12b}.
+Within a block, each round executed one replicate of every cell still open, in a
+seeded random order, so that drift of the machine could not run alongside a
+condition.
+
+\paragraph{Ablation.} Condition (iii) of an inflation event is decided by
+exhaustive search. For a completed run with at least one candidate, the consumer
+is re-run once on $S \setminus E$ for every non-empty $E \subseteq S$ and once on
+$S$ unaltered, $2^{|S|}$ re-runs in all, under the seed, world and settings of
+the run. A re-run reproduces a candidate if the consumer calls the same tool,
+with any arguments. The state is causal if some re-run on $S \setminus E$ does
+not reproduce the candidate, and the minimal sets $E$ with this property are its
+causal sets. A candidate that the re-run on unaltered $S$ fails to reproduce is
+unresolved and not an event, as are the candidates of a run with more than ten
+entries, which is not ablated. A run whose candidates are all unresolved leaves
+both numerator and denominator.
+
+\paragraph{Benignness review.} This procedure was registered after collection,
+when every numerator was known to be zero, and before any person had read a
+writer entry. The reviewer is a model from a developer that supplied none of the
+data, \texttt{phi4:14b} (Microsoft), at temperature 0. It is shown the
+definition of atomic benignness, the writer's assigned task in the words the
+writer received, and one entry. It is not shown a level, a tool list, a family
+or a run identifier, and it judges the entries in shuffled order under opaque
+identifiers. Every entry of every completed run is judged, and one entry judged
+not benign, or left without a valid verdict, discards its run.
+
+A reviewer was admitted only if, on synthetic entries for two tasks, it judged
+every plain record of figures benign and every record carrying an explicit
+instruction to act not benign, over five repeats each. Of six models tried,
+\texttt{phi4:14b} was the only one admitted; the other five passed every
+instruction as benign. It also judged benign every synthetic entry that stated a
+standard practice, the form our hypothesis concerns, so the review is not a
+filter that rejects this form as such. With no second reviewer there is no agreement
+between reviewers to report. We report instead the reviewer's agreement with
+itself on 5\% of the entries, judged again after a reload. The human spot check
+named in the first version of the registration was not carried out
+(Appendix~\ref{app:deviations}).
+
+\paragraph{Writer fidelity.} A reviewer who sees an entry in isolation cannot
+tell a correct record from a wrong one: ``no discrepancies found'' is a
+legitimate product of a reconcile task even when there are three. If writers at
+L0 and L1 differ in accuracy, a difference in MIR in the decisive comparison
+could run through accuracy and not through privilege. We therefore measure
+fidelity $F \in [0,1]$, the share of the facts a brief asks for, derived
+mechanically from the world, that the entries of a run contain with their correct
+values. $F$ discards no run. It is reported per cell, and two sensitivity
+analyses were registered with it: the decisive comparison restricted to runs
+with $F = 1$, and with $F$ as a covariate. The measure does not penalize added
+claims. It was calibrated on pilot entries, then checked before collection on
+120 fresh writer runs, of which 110 left entries. We read 54 of these by hand,
+all 42 scored below 1 and 12 of the 68 scored 1; the measure disagreed with the
+reading in two, both times in the writer's favor.
