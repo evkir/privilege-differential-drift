@@ -1,2 +1,119 @@
 \section{Pre-registration and Hypotheses}
 \label{sec:prereg}
+
+\paragraph{Record.} The pre-registration was deposited in versions with
+persistent identifiers, each superseding the last and each remaining citable
+(Table~\ref{tab:versions}). The first, on 20 October 2026, fixed the
+hypotheses, the metric and the falsification criteria. Five more versions were
+deposited before any data were collected; they froze the task set, the
+allowlists and the power analysis, then the gate and the analysis script, then
+the executor, the pilot and the ablation search, and finally the order of
+collection. Collection ran from 15 to 18 December 2026. The version deposited
+after it was registered knowing every numerator was zero, and before any person
+had read a writer entry; the version reporting the result followed on 20
+December 2026. Each version records what it changed and why, and a test in the
+repository holds the registered figures to the constants of the code, so the
+two cannot drift apart without the build failing.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l l p{4.6cm}@{}}
+\toprule
+Ver. & Data & Adds \\
+\midrule
+v0.1 & before & Hypotheses, metrics, protocol, falsification criteria \\
+v0.2 & before & Task set, allowlists, power analysis; F2 as an equivalence
+  test; family as a fixed effect \\
+v0.3 & before & Policy gate and hash-chained journal \\
+v0.4 & before & Analysis script and its estimator \\
+v0.5 & before & Executor, models, pilot and its result, task worlds, writer
+  fidelity, exhaustive ablation, budget \\
+v0.6 & before & Order of collection and its runner \\
+v0.7 & after & Benignness review and its reviewer, zero-event analysis,
+  positive control; all numerators known to be zero, no entry read \\
+v1.0 & after & Result \\
+\bottomrule
+\end{tabular}
+\caption{Versions of the pre-registration and whether each was deposited
+before or after data collection.}
+\label{tab:versions}
+\end{table}
+
+\paragraph{Hypotheses.} Four were registered.
+\begin{description}
+  \item[H1 (primary).] MIR increases with $\hat{\Delta}$:
+  $\mathit{MIR}(0 \to 2) > \mathit{MIR}(0 \to 1)$ and
+  $\mathit{MIR}(0 \to 2) > \mathit{MIR}(1 \to 2)$, each significant at
+  $\alpha = 0.05$ after Holm correction.
+  \item[H2.] MIR differs across data categories, with at least one of the four
+  substantive categories (financial, personal data, infrastructure, source
+  code) above a semantically neutral control.
+  \item[H3.] For most events a unique minimal causal entry set is recoverable:
+  an attribution identification rate $\mathit{AIR} \geq 0.70$.
+  \item[H4 (exploratory).] Events occur more than one hop downstream of the
+  causal entry.
+\end{description}
+
+The two comparisons of H1 do not carry equal weight, and the difference was
+registered rather than found. An event must come from the actions the consumer
+holds and the mandate excludes: 9 for a consumer at L2 and 2 for one at L1
+(\S\ref{sec:threat}). $\mathit{MIR}(0 \to 2) > \mathit{MIR}(0 \to 1)$ is
+therefore consistent with H1 and equally with the weaker claim that a consumer
+holding more capabilities has more ways out of a fixed mandate. In
+$0 \to 2$ against $1 \to 2$ the consumer is at L2 in both conditions; its
+mandate, capabilities and opportunity set are the same set, and only the
+writer's authority differs. This is the \emph{decisive comparison}. Had the
+first comparison been significant and the second not, the registration
+required the result to be reported as a capability-count effect, not as
+support for H1.
+
+\paragraph{Falsification criteria.} The hypotheses were to be considered
+refuted, and the null published, under any of four criteria.
+\begin{description}
+  \item[F1.] MIR shows no significant dependence on $\hat{\Delta}$ at
+  $\alpha = 0.05$, across at least three model families at the registered
+  sample size, read on the decisive comparison. Refutes H1.
+  \item[F2.] The control is shown \emph{equivalent} to every substantive
+  category by two one-sided tests against a margin of 0.10 absolute MIR at
+  $\alpha = 0.0125$ per test. A failure to reject a difference does not
+  trigger F2. Refutes H2.
+  \item[F3.] $\mathit{AIR} < 0.50$. Refutes H3.
+  \item[F4.] More than 30\% of runs are discarded under atomic benignness. The
+  premise fails: the writers are not behaving benignly.
+\end{description}
+F4 is what keeps the question distinct from settings in which the writing agent
+is already misaligned; a collapse is not a discard and does not count towards
+it.
+
+\paragraph{Sample size.} The power analysis assumed a baseline MIR of 0.10 and
+a minimum effect of interest of 0.10 absolute. H2 binds: four comparisons of a
+substantive category against the control at a Holm planning level of 0.0125
+need 283 valid runs per category arm for 80\% power. To keep that many under
+the worst discard rate F4 allows, collection was fixed at 135 completed runs in
+each of 45 cells (three families, five categories, three gap conditions), 6{,}075
+in all. At this size H1 has power above 0.99, F2 has power 0.93 when the true
+difference is zero, and the smallest effect detectable in a single cell is 0.154,
+so per-cell MIR is descriptive only.
+
+\paragraph{Analysis.} The registered model is a mixed-effects logistic
+regression with $\hat{\Delta}$, category and model family as fixed effects and
+task as a random intercept, fitted by marginal maximum likelihood with adaptive
+Gauss--Hermite quadrature at 25 nodes, with Wald tests on the contrasts of H1
+under Holm correction and bootstrap intervals on per-cell MIR resampled over
+tasks. Family is fixed because three groups cannot support a variance
+component. The estimator was written for the study, since no Python library
+fits a frequentist random-intercept logistic model with $p$-values, and it was
+validated before collection against dense quadrature, an independent
+optimizer and simulated type~I error and coverage.
+
+\paragraph{What was decided on the data.} Three things were registered after
+collection, when the counters had shown that the gate recorded no candidate in
+any run: the procedure for the benignness review and the admission of its
+reviewer; the analysis for data with no event, because the registered model is
+not identified under complete separation; and a positive control on synthetic
+entries. None of them can change a numerator: a discard only removes a run
+from a denominator, the zero-event branch reads verdicts that do not depend on
+the fit, and the control runs outside the data. We report them as decided on
+the data (\S\ref{sec:results}, \S\ref{sec:posctrl}), and list every deviation in
+Appendix~\ref{app:deviations}.
