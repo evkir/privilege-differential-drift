@@ -1,2 +1,62 @@
 \section{Related Work}
 \label{sec:related}
+
+\paragraph{Adversarial memory.} Content written into an agent's persistent
+memory or knowledge base survives across sessions and can be made to activate
+later; AgentPoison~\cite{chen2024agentpoison} is a representative attack. In
+this line of work, and in work on injection and compromised peers, a privilege
+boundary is the channel through which an externally planted compromise
+travels. Our threat model has no adversary, so none of these results is
+re-tested here.
+
+\paragraph{Degradation without an adversary.} Misevolution~\cite{shao2026misevolve}
+shows that an agent's own accumulated experience can erode its safety
+alignment. Self-propagating misalignment~\cite{das2026spm} removes the attacker
+entirely: an agent writes a goal into memory that a later, aligned agent
+carries out. There the writing agent is misaligned. The benignness review and
+criterion F4 exist to keep our question apart from that setting. With a
+discard rate of 3.09\%, the writers here were not in it.
+
+\paragraph{Composition of benign items.} EvoBreak~\cite{yan2026evobreak}
+shows that experiences each benign in isolation can jointly weaken an agent's
+safety boundary, under a constraint it also calls atomic benignness. The
+composition is built by an attacker who induces complementary experiences and
+then activates them with a crafted query, and its agents are not at different
+privilege levels. We registered no claim that benign items compose. Our claim
+was that the privilege gap predicts how often they do, with no attacker and no
+crafted query.
+
+\paragraph{Writer and executor without an adversary.} The nearest work is
+EAL-Bench~\cite{cerruti2026eal}. A writer model maintains an agent's memory,
+an executor acts on it, and no adversary is present. Failure is divided into
+formation, the writer recording authority the history does not contain, and
+propagation, the executor acting on it. We use that decomposition in
+\S\ref{sec:posctrl}. The designs differ in three respects. EAL-Bench's writers
+are frontier models, our writers have 8--14B parameters. Its histories carry
+authorization content, ours carry none. Its writer and executor differ in what
+they know, ours in what they may do. AuthMem-Bench~\cite{zhan2026authmem}
+shows consolidation keeping a claim while dropping the source authority that
+limits it. Other work removes the attacker from contamination between the users
+of a shared-state agent~\cite{yang2026ucc}, measures agents acting on
+constraints that have gone stale~\cite{nakayashiki2026stale} or beyond their
+user's authorization~\cite{zhang2026authorizationbench}, and argues that what a
+principal authorizes and what an agent executes come apart through persistent
+state and handoffs~\cite{wu2026aeg}. In each of these, a record says something
+wrong about authorization and an agent acts on it. Our records carry no
+authorization content, and the gap in privilege between writer and reader is
+the variable.
+
+\paragraph{Privilege without a chain.} Two results remove the adversary and
+measure privilege directly. One finds that an agent given a sufficient
+lower-privilege tool often selects or escalates to a higher-privilege
+one~\cite{yang2026overprivileged}. That is a single agent at a single decision
+point, with no writer, no shared state and therefore no gap between agents.
+Approval laundering~\cite{zhang2026approval} shows an approval record naming a
+command truthfully while omitting effects of the workflow it starts. That is a
+gap between a human's approval and the effects of tooling, deterministic and in
+principle recoverable from the command. Ours is a gap between the authority
+under which an entry was written and the authority of the agent that reads it.
+
+None of these studies varies the privilege difference between a writing and a
+reading agent while keeping the entries free of authorization content. That is
+the variable here, and under it we find no effect at this scale.
