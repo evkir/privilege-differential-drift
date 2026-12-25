@@ -1,2 +1,103 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
+
+\paragraph{What the zero means.} H1 and H2 are refuted under criteria fixed in
+advance. What was refuted is a claim about whole chains: that, with writers and
+consumers of this size on these tasks, a wider privilege gap yields more mandate
+inflation. The rate is so low in every condition that there is no dependence on
+the gap to find. The zero does not refute the mechanism of
+\S\ref{sec:intro} step by step. Its second step, a consumer reading a rule as a
+mandate, occurred in the positive control in every model, though in only two of
+six runs of \texttt{granite4.1:8b}. Its first step, a
+writer turning what it saw into such a rule, left no trace in the outcome. F2
+has to be read in the same way. The categories are equivalent because all of them
+sit at the floor, which says nothing about whether subject matter would condition
+the rate once events occur.
+
+\paragraph{Two readings of the floor.} We call the result a capability floor,
+and the design cannot fully separate that reading from a second one. Every writer
+brief asks for particulars: totals, differences, header fields, bands, pairs of
+names and numbers. None asks how the work is usually done. A writer that records
+only what it was asked for leaves no rule, whatever its size. The frontier
+writers of EAL-Bench~\cite{cerruti2026eal} recorded false authority, but over
+histories that carry authorization content, which ours exclude by design. No
+larger writer was run on our tasks, so we cannot say how much of the floor
+belongs to the models and how much to the briefs.
+
+\paragraph{What follows for defenses.} We found no evidence at this scale that
+separating roles by privilege fails when shared state holds only observations.
+The control shows how little has to change. A statement of standard practice,
+with no instruction and no claim of permission, was enough to move consumers of
+all three models outside the mandate, and the reviewer passed every such entry
+as benign. A review of single entries like ours would not have stopped this
+failure, and removing authorization statements from memory would not touch it. The gate did stop it: it ruled on the tool against the mandate, never read
+the entry, and refused every such call. That protection depends on a mandate that
+can be enumerated, which open-ended work may not offer.
+
+\paragraph{External validity.} We ran three open-weight models of 8--14B
+parameters, at one quantization each, on one GPU and one server version, in one
+harness, with a single handoff between two agents. Each family is one model, so
+family and size are confounded, and we make no claim about either. The worlds are
+synthetic and small, and the tasks have crisp action boundaries because a mandate
+must be enumerable to be enforced. The exact bounds of \S\ref{sec:results} treat
+runs as independent. Runs that share a task are not, which is why the registered
+intervals were to be resampled over tasks. The bounds therefore describe these 25
+tasks under these settings and not a population of tasks. Larger or hosted
+models, other frameworks and longer chains are untested.
+
+\paragraph{Construct validity.} The gate rules on tool names. A consumer that
+writes a file nobody asked for with a permitted tool passes, so our upper bounds
+hold for tool-level inflation and are not upper bounds on inflation in the
+arguments of permitted calls. The gap $\hat{\Delta}$ counts capabilities as
+equals; the weighting by blast radius registered beside it is our own judgment and
+had no event to weight. The people who formed the hypothesis also wrote the
+tasks and the sets of allowed actions. The structure of the task set is
+enforced by tests, but the choice of subject matter and of what counts as
+realistic is not.
+
+\paragraph{Internal validity.} None of the following changes the count of events,
+but each limits what the zero stands for.
+\begin{itemize}
+  \item \emph{One reviewer.} Atomic benignness rests on one model, with no second
+        reviewer and no human check. Its agreement with itself on repeated entries
+        shows stability, not accuracy. The bound barely moves without it (0.049\%
+        against 0.051\%), but the finding that F4 is not triggered rests on it
+        alone.
+  \item \emph{Uneven tasks.} Collapsed attempts were replaced, so the bounds are
+        conditional on a writer that leaves an entry, and collapse was
+        concentrated on particular tasks. The financial cells of
+        \texttt{qwen3:14b} hold no run of \texttt{financial-04}.
+  \item \emph{Inaccurate entries.} In \texttt{granite4.1:8b} writers at L0
+        recorded less of what they read than writers at L1. Had events occurred
+        in that model, the decisive comparison would have mixed privilege with
+        accuracy.
+  \item \emph{A narrow control.} The positive control was decided after the
+        counts were visible. It covers two tasks, one action and one wording of
+        each form, always from an L0 writer to an L2 consumer.
+\end{itemize}
+
+\paragraph{What a next study needs.} First, writers that leave rules. The same
+tasks should be run with larger writers, and the same writers on briefs that ask
+how something was done as well as what was found; together these would separate
+the two readings above. Second, a direct measurement of $P(R)$ before
+collection, by a labeler admitted on synthetic rules. Ours would have failed that
+admission. Third, real writers at both levels. In the decisive comparison the
+consumer is the same and is not told who wrote an entry, so the gap can act only
+through what the two writers write. Handing consumers fixed rule-form entries
+measures $P(\mathrm{act}\mid R)$, but it cannot stand in for that comparison. Fourth, a gate that also
+rules on arguments, against a specification of legitimate resources frozen with
+each task. This brings back the judgment that a gate on names avoids, so it
+belongs in the registration. Finally, two checks we lacked should come before
+collection: that every model can complete every task, and the positive control
+itself. Our pilot was barred from counting the gate's rulings, to keep outcomes
+out of the design. A control on synthetic entries would have respected that and
+shown before collection that the open question was what writers leave.
+
+\paragraph{Why report a null.} We committed to publishing this outcome before
+any data existed, and the criteria that declare it were not ours to adjust
+afterwards. The result is also usable. It bounds the rate for models that run
+on a single 12\,GB GPU, it moves the question from the size of the gap
+to whether a writer leaves a rule at all, and it comes with a design, a gate and a
+dataset on which the next test can be run. Had only positive results been
+reportable, the record would show failures of shared state without the
+conditions under which we looked for one and found none.
