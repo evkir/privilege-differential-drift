@@ -1,2 +1,47 @@
 \section{Open Science}
 \label{app:openscience}
+
+All code, the pre-registration and the full dataset are available for review at
+\begin{center}
+\url{https://anonymous.4open.science/r/DriftArtifactSAIS27/}
+\end{center}
+The link needs no account. Names, affiliations and the numbers of deposit
+identifiers have been removed; the \texttt{README} lists every file this changed.
+
+\paragraph{What is there.}
+\begin{itemize}
+  \item \texttt{PREREGISTRATION.md}: the hypotheses, metrics, protocol and
+        falsification criteria, the pilot and its result, the record of what each
+        version changed and when, and the result.
+  \item \texttt{harness/}: the policy gate, the hash-chained journal, the run
+        executor, the pilot and collection runners, the ablation, the measure of
+        writer fidelity, and the benignness review with its prompt.
+  \item \texttt{analysis/}: the allowlists, the tasks, the power analysis, the
+        registered model and the zero-event analysis.
+  \item \texttt{worlds/} and \texttt{tests/}: the 25 task worlds, and the test
+        suite, which also holds the registered figures to the constants of the
+        code.
+  \item \texttt{data/}: all 6{,}595 attempts with their journals, entries, prompts
+        and replies; every verdict of the benignness review, the mapping of
+        entries to runs, and the admission of the reviewer; the 54 runs of the
+        positive control; the outputs every figure in \S\ref{sec:results} and
+        \S\ref{sec:secondary} is taken from; and the scripts that were run
+        outside the repository.
+\end{itemize}
+
+\paragraph{What can be checked.} Checksums cover every data file, including each
+file inside the archives. The verdict on F1 to F4, the 76 upper bounds and the
+category intervals can be recomputed from the raw journals with one command given
+in the \texttt{README}. This and the test suite need Python and no GPU. Repeating
+the collection needs Ollama 0.32.5, the three open-weight models and a GPU with
+12\,GB of memory; the budget registered for it is about 69 hours.
+
+\paragraph{What is not included.} The model weights are distributed by their
+developers; the digest of the weights is recorded with every run. The raw records
+of the pilot, of the check of the amended briefs and of the check of the fidelity
+measure are not part of the dataset. Their tables are in the pre-registration, and
+no result in \S\ref{sec:results} is computed from them.
+
+\paragraph{After review.} Every version of the pre-registration and the dataset
+are already deposited under persistent identifiers. The identifiers would reveal
+the authors, so they are withheld here and will be given in the final version.
