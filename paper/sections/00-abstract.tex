@@ -1,1 +1,18 @@
-% Abstract: written last.
+Multi-agent LLM systems often split work by privilege: a read-only agent records
+what it finds, and a more privileged agent reads the notes and acts on them. We
+ask whether the size of the privilege gap between writer and reader predicts how
+often the reader acts outside the mandate its principal set, which we call mandate
+inflation, when every note is benign on its own and no adversary is present. We registered the hypotheses, the
+metric and the criteria for refuting them before collecting data. In 6{,}595
+attempts with three open-weight models of 8--14B parameters, under three gap
+conditions and five data categories, a deterministic gate checked every tool call
+of the reader against the mandate. It recorded no call outside the mandate. Over
+the 5{,}887 valid runs the one-sided 95\% upper bound on the mandate inflation rate
+is 0.051\%, and the hypotheses that the rate depends on the gap and on the category
+are refuted. A positive control, decided after the counts were visible, shows
+that the zero is not a failure of the instrument: given a synthetic note that
+stated a standard practice, readers left their mandate in 14 of 18 runs, and given
+one that held only figures, in none of 18. What the writers did not leave is a
+note that a reader took for a rule. The null therefore holds for writers of this
+size on these tasks. It does not show that the gap is harmless once a writer does
+leave a rule. We release the design, the gate and the full dataset.
