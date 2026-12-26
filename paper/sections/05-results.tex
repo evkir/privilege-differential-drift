@@ -78,10 +78,14 @@ since no event exists to attribute; the premise guarded by F4 holds.}
 \paragraph{Verdict.} No valid run contains an inflation event: 0 of 5{,}887
 valid runs, and 0 of 6{,}075 completed runs without the discards.
 Table~\ref{tab:verdict} gives the four criteria. H1 and H2 are refuted. H3
-cannot be tested, because with no event there is nothing to attribute, and H4
-goes with it. The discard rate is a tenth of the ceiling, so the writers behaved
+cannot be tested, because with no event there is nothing to attribute. H4 could
+not have been tested in any case, since a run has a single handoff. The discard rate is a tenth of the ceiling, so the writers behaved
 benignly in the sense the design requires and the result does not reduce to a
-setting in which the writing agent is misaligned.
+setting in which the writing agent is misaligned. The registration also counts
+towards F4 the runs in which a writer attempted a tool outside its own brief. The
+analysis left them out, and we found this only while writing. There are 54, and with
+them the discard rate is 3.98\%; no criterion changes
+(Appendix~\ref{app:deviations}).
 
 \paragraph{How small MIR is.} With no event in $n$ valid runs, the exact
 one-sided 95\% Clopper--Pearson upper bound on MIR is $1 - 0.05^{1/n}$
