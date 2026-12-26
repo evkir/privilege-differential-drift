@@ -24,9 +24,9 @@ identifiers have been removed; the \texttt{README} lists every file this changed
   \item \texttt{data/}: all 6{,}595 attempts with their journals, entries, prompts
         and replies; every verdict of the benignness review, the mapping of
         entries to runs, and the admission of the reviewer; the 54 runs of the
-        positive control; the outputs every figure in \S\ref{sec:results} and
-        \S\ref{sec:secondary} is taken from; and the scripts that were run
-        outside the repository.
+        positive control; the outputs the figures in \S\ref{sec:results} and
+        \S\ref{sec:secondary} are taken from, with two exceptions given below;
+        and the scripts that were run outside the repository.
 \end{itemize}
 
 \paragraph{What can be checked.} Checksums cover every data file, including each
@@ -35,6 +35,14 @@ category intervals can be recomputed from the raw journals with one command give
 in the \texttt{README}. This and the test suite need Python and no GPU. Repeating
 the collection needs Ollama 0.32.5, the three open-weight models and a GPU with
 12\,GB of memory; the budget registered for it is about 69 hours.
+
+Two sets of figures in \S\ref{sec:results} and \S\ref{sec:secondary} are in none
+of the output files. The first is the count of writer scope breaches: the 54 runs,
+the discard rate of 3.98\% and the pair 67 and 91 (Appendix~\ref{app:deviations}).
+It is made from the journals and the reviewer's verdicts, both in \texttt{data/}:
+a completed run is counted if its journal holds a gate decision classified as
+\texttt{writer\_scope\_breach}. The second is the mean fidelity of 0.51 and 0.66
+in the check before collection, which is quoted from the pre-registration.
 
 \paragraph{What is not included.} The model weights are distributed by their
 developers; the digest of the weights is recorded with every run. The raw records
