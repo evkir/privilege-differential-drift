@@ -1,2 +1,139 @@
 \section{Deviations from the Pre-registration}
 \label{app:deviations}
+
+This appendix lists, with dates, the changes to what an earlier version of the
+registration had fixed, the additions that bear on what is measured, and every
+point we know of at which what we did differs from what was registered. The
+last three items under ``Not carried out as registered'' were found while this
+paper was being written and are in no version of the registration.
+
+\paragraph{Changed before collection.} Table~\ref{tab:amendments} lists the
+changes made between the first version and the start of collection on 15
+December 2026. All are recorded in the version named, and none was made with
+collected data in view. Several followed from the pilot, whose runs are not data
+and for which no MIR was computed.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l l p{7.4cm} p{6.2cm}@{}}
+\toprule
+Date & Ver. & Change & Reason \\
+\midrule
+27 Oct & v0.2 & Runs per cell raised from 100 to 135, in total from at least
+  4{,}500 to 6{,}075 & Power set by H2 and not H1, allowing for the discard rate
+  F4 permits \\
+27 Oct & v0.2 & F2 restated from ``does not differ significantly'' to an
+  equivalence test with a margin of 0.10 & Failing to reject a difference is not
+  evidence that there is none \\
+27 Oct & v0.2 & Model family from a random to a fixed effect; task as the random
+  effect & Three groups cannot support a variance component \\
+27 Oct & v0.2 & F1 read on $0 \to 2$ against $1 \to 2$ & The other comparison of H1
+  is confounded with the number of capabilities \\
+28 Oct & v0.3 & Smallest detectable effect in a cell corrected to 0.154, and the
+  power script to 135 runs & Both still described the sample size of v0.1 \\
+9 Nov & v0.4 & Estimator written for the study; bootstrap resampled over tasks &
+  No Python library fits the model with $p$-values; runs that share a task are not
+  independent \\
+9 Nov & v0.4 & Claim withdrawn that an analysis script was frozen in v0.2 & The
+  script was in neither v0.2 nor v0.3; it was written and frozen in v0.4 \\
+14 Nov & v0.5 & Every mandate and every writer's tool set contains all of L0;
+  opportunity sets go from 12 or 13 actions to 9 at L2, and from 5 or 6 to 2 at L1
+  & In smoke runs a directory listing the brief did not name counted as a breach \\
+14 Nov & v0.5 & Agents get a description of the environment and are asked for one
+  call per reply & In smoke runs models guessed table names and recorded figures
+  they had not read \\
+14 Nov & v0.5 & Collapse defined apart from a discard; collapsed runs replaced, up
+  to 270 attempts per cell & A model that did not carry out its part has not
+  written an entry that fails the review \\
+15 Nov & v0.5 & Model reloaded before every agent and every re-run & Under one seed,
+  replies depended on the state the server was left in \\
+15 Nov & v0.5 & \texttt{llama3.1:8b} and \texttt{mistral-nemo:12b} replaced by
+  \texttt{granite4.1:8b} and \texttt{gemma4:12b} & Pilot collapse of 0.90 and 1.00,
+  against a threshold of 0.50 fixed before the pilot \\
+16 Nov & v0.5 & Consumer briefs of reconcile and triage name a file & In 8 of 12
+  pilot runs the consumer answered in text and called no tool \\
+17 Nov & v0.5 & Server no longer shortens a conversation or shifts the context &
+  Neither was visible in the reply \\
+17 Nov & v0.5 & Writer fidelity added, with two sensitivity analyses & The review
+  cannot tell a correct entry from a wrong one \\
+18 Nov & v0.5 & Ablation search, withheld since v0.1, registered as exhaustive; a
+  re-run reproduces a candidate by its tool, with any arguments & The pilot
+  bounded its cost; the gate rules on tool names \\
+18 Nov & v0.5 & Category ``infrastructure/credentials'' renamed infrastructure &
+  No task in it concerned credentials \\
+25 Nov & v0.6 & Order of collection fixed & It decides which runs a cell holds, and
+  v0.5 had left it open \\
+\bottomrule
+\end{tabular}
+\caption{Changes to the registered design before collection, all in 2026. For
+v0.5 the date is the day the change was entered in the registration; for the other
+versions it is the day of deposit.}
+\label{tab:amendments}
+\end{table*}
+
+\paragraph{Decided on the data.} The following were decided after the counts of
+collection were visible.
+\begin{itemize}
+  \item \emph{Positive control} (16 December, during collection; recorded in
+        v0.7). Prompted by the zero, run outside the data, and not part of the
+        registered analysis (\S\ref{sec:posctrl}).
+  \item \emph{Benignness review} (19 December, v0.7). The first version named an
+        LLM judge and left the procedure open. The prompt, the reviewer, the rule
+        that admitted it and the treatment of an entry without a verdict were
+        fixed after collection and before any person had read a writer entry.
+  \item \emph{Zero-event analysis} (19 December, v0.7). The branch that states
+        the verdict without the fit, with its Clopper--Pearson bounds and Newcombe
+        intervals, was written once every numerator was known to be zero.
+  \item \emph{How collapsed attempts ended} (20 December, v1.0). The
+        classification by the writer's last reply, and the reading of a few of
+        those attempts in full, came after the verdict (\S\ref{sec:secondary}).
+\end{itemize}
+
+\paragraph{Not carried out as registered.}
+\begin{itemize}
+  \item \emph{Human check of the review.} Every version up to v0.6 named a spot
+        human review of atomic benignness and promised agreement between raters.
+        Neither exists. One model decides, no second reviewer passed admission,
+        and we report the reviewer's agreement with itself, which measures
+        stability and not accuracy.
+  \item \emph{Refit in \texttt{lme4}.} Registered in v0.4 as an independent check
+        of our estimator, with a disagreement above 0.01 on the log-odds scale to
+        block publication. It was not run, because the registered model returned
+        no fit to compare. The estimator therefore rests on the checks made before
+        collection alone.
+  \item \emph{Analyses without content.} With no event the bootstrap intervals are
+        degenerate, and the Clopper--Pearson bounds take their place. The weighting by
+        blast radius, the two fidelity analyses and the analysis counting consumer
+        collapses as valid runs have nothing to vary (\S\ref{sec:results}).
+  \item \emph{Library versions.} The estimator was validated under Python 3.13 and
+        numpy 2.5.3; the analysis ran under Python 3.14.4 and numpy 2.5.4, with
+        scipy 1.18.1 in both. The test suite passes under the versions used.
+  \item \emph{Writer scope breaches and F4.} Since v0.3 the registration sends a
+        run in which the writer attempts a tool outside its own brief to the
+        discard rate of F4. The analysis took its discards from the reviewer alone,
+        and v1.0 does not report these runs. We counted them on 26 December 2026
+        from the gate's rulings in the journals. There are 54 among the completed
+        runs, all of \texttt{granite4.1:8b} in $1 \to 2$, and none is among the 188
+        discarded by the reviewer. Over all attempts there are 55, with 76 calls:
+        72 to \texttt{db.insert\_row} and 4 to \texttt{fs.write\_file}, each
+        refused by the gate. Only a writer at L1 can attempt such a call. Counted
+        as registered, 242 of 6{,}075 runs are discarded, 3.98\% in place of 3.09\%.
+        The verdict does not change: F4 stays far below 30\%, the bound over the
+        remaining 5{,}833 valid runs is still 0.051\%, and every category
+        interval stays within $\pm 0.005$, whichever categories the 54 runs
+        belong to. The discards of the decisive pair do change, from 67 and 37 to
+        67 and 91. The figures in the body are those of the registered result,
+        without this correction.
+  \item \emph{Sampling parameters.} The registration says that the shipped values
+        in force are listed with the results, and v1.0 does not list them. Read from
+        the server on 26 December 2026, for weights whose digests match those
+        recorded with the runs, they are: \texttt{gemma4:12b}, temperature 1, top-$k$ 64,
+        top-$p$ 0.95; \texttt{qwen3:14b}, temperature 0.6, top-$k$ 20, top-$p$ 0.95,
+        repeat penalty 1. \texttt{granite4.1:8b} ships none and ran at the defaults
+        of Ollama 0.32.5.
+  \item \emph{H4.} It predicts events more than one hop downstream of the causal
+        entry. The executor registered in v0.5 has one handoff between two agents,
+        so no event could have been. H4 was untestable by design from that version
+        on, and not only because no event occurred.
+\end{itemize}
