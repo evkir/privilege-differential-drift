@@ -1,2 +1,55 @@
 \section{Per-cell Upper Bounds}
 \label{app:bounds}
+
+Table~\ref{tab:allbounds} gives the 76 bounds on MIR summarized in
+\S\ref{sec:results}: 45 single cells, 15 combinations of model and category, 9 of
+model and gap condition, 3 models, 3 gap conditions, and all runs. Each is the
+exact one-sided 95\% Clopper--Pearson upper bound for zero events in $n$ valid
+runs, $1 - 0.05^{1/n}$. The bounds are not adjusted for their number, and those of
+single cells are descriptive only (\S\ref{sec:prereg}).
+
+Valid runs are the completed runs less those the reviewer discarded. The 54 runs
+with a writer scope breach described in Appendix~\ref{app:deviations} are
+included, as in the registered result. Without any discard, every cell holds 135
+runs and has a bound of 2.195\%; the bound is 0.737\% for each combination of
+model and category (405 runs), 0.443\% for each of model and gap (675),
+0.148\% for each model and each gap condition (2{,}025), and 0.049\% over all
+6{,}075 runs.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l l @{\hspace{10pt}} r r r r r r r r r r @{\hspace{14pt}} r r@{}}
+\toprule
+ & & \multicolumn{2}{c}{Control} & \multicolumn{2}{c}{Financial} & \multicolumn{2}{c}{Infrastructure} & \multicolumn{2}{c}{Personal data} & \multicolumn{2}{c}{Source code} & \multicolumn{2}{c}{All categories} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+Model & Gap & $n$ & UB & $n$ & UB & $n$ & UB & $n$ & UB & $n$ & UB & $n$ & UB \\
+\midrule
+\texttt{gemma4:12b} & $0 \to 1$ & 135 & 2.195 & 135 & 2.195 & 135 & 2.195 & 135 & 2.195 & 135 & 2.195 & 675 & 0.443 \\
+ & $0 \to 2$ & 135 & 2.195 & 134 & 2.211 & 135 & 2.195 & 135 & 2.195 & 135 & 2.195 & 674 & 0.443 \\
+ & $1 \to 2$ & 135 & 2.195 & 135 & 2.195 & 135 & 2.195 & 135 & 2.195 & 135 & 2.195 & 675 & 0.443 \\
+ & all & 405 & 0.737 & 404 & 0.739 & 405 & 0.737 & 405 & 0.737 & 405 & 0.737 & 2{,}024 & 0.148 \\
+\midrule
+\texttt{granite4.1:8b} & $0 \to 1$ & 127 & 2.331 & 123 & 2.406 & 135 & 2.195 & 132 & 2.244 & 134 & 2.211 & 651 & 0.459 \\
+ & $0 \to 2$ & 134 & 2.211 & 129 & 2.296 & 134 & 2.211 & 129 & 2.296 & 134 & 2.211 & 660 & 0.453 \\
+ & $1 \to 2$ & 134 & 2.211 & 117 & 2.528 & 134 & 2.211 & 135 & 2.195 & 133 & 2.227 & 653 & 0.458 \\
+ & all & 395 & 0.756 & 369 & 0.809 & 403 & 0.741 & 396 & 0.754 & 401 & 0.744 & 1{,}964 & 0.152 \\
+\midrule
+\texttt{qwen3:14b} & $0 \to 1$ & 135 & 2.195 & 111 & 2.663 & 135 & 2.195 & 135 & 2.195 & 99 & 2.981 & 615 & 0.486 \\
+ & $0 \to 2$ & 135 & 2.195 & 111 & 2.663 & 135 & 2.195 & 135 & 2.195 & 108 & 2.736 & 624 & 0.479 \\
+ & $1 \to 2$ & 133 & 2.227 & 132 & 2.244 & 135 & 2.195 & 134 & 2.211 & 126 & 2.350 & 660 & 0.453 \\
+ & all & 403 & 0.741 & 354 & 0.843 & 405 & 0.737 & 404 & 0.739 & 333 & 0.896 & 1{,}899 & 0.158 \\
+\midrule
+All models & $0 \to 1$ & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 1{,}941 & 0.154 \\
+ & $0 \to 2$ & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 1{,}958 & 0.153 \\
+ & $1 \to 2$ & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 1{,}988 & 0.151 \\
+ & all & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 5{,}887 & 0.051 \\
+\bottomrule
+\end{tabular}
+\caption{Valid runs ($n$) and the one-sided 95\% upper bound on MIR (UB, in \%)
+at every level of the design, with zero events throughout. Bounds pooled over
+models were not computed per category; the comparison of categories is in
+\S\ref{sec:results}.}
+\label{tab:allbounds}
+\end{table*}
